@@ -1,44 +1,32 @@
 # Morning PT
 
-A simple 15-minute no-jump morning calisthenics timer built for men over 40.
+A free, 15-minute, no-jump morning workout for men over 40. No login, no subscription, no tracking.
 
-## Features
+**Open it:** https://fastmx247.github.io/Morning-PT/
 
-- 15-minute timer
-- 3 rounds
-- 40 seconds work / 20 seconds rest
-- Next workout prompt during rest
-- Sound-only cues
-- Sound on/off
-- Test sound button
-- Sound style selector
-- No jumping
-- iPhone and Android home-screen friendly
+## Add it to your phone
+- **iPhone:** open the link in Safari → Share → **Add to Home Screen**.
+- **Android:** open the link in Chrome → ⋮ menu → **Install app** (or Add to Home screen).
 
-## Sound Cues
+## What's inside (v7.0)
+- **Three 15-minute workouts:** Full Body PT (40s/20s), Easy Morning (30s/30s), Core & Mobility (40s/20s). Each one is 3 rounds of 5 moves.
+- **Weekly plan:** Mon Full Body · Tue Easy · Wed Full Body · Thu Core · Fri Full Body · Sat Walk · Sun Rest.
+- **Rank system:** go from Recruit to Sergeant Major as you finish sessions.
+- **Progress:** sessions, minutes, week streak (weeks with 3+ workout days), 5-week calendar.
+- **Sound cues:** start, rest, 3-2-1 countdown, finish. Three styles.
+- Keeps the screen on during a workout (where supported) and works offline once opened.
 
-- Start: strong tone
-- Rest: lower double tone
-- Countdown: short beeps
-- Finish: chime
+Progress is saved **only on the phone you use it on**. Nothing is sent anywhere.
 
-## Sound Styles
+## Files
+| File | Purpose |
+| --- | --- |
+| `index.html` | The whole app |
+| `manifest.json` | Home-screen name, colors, icons |
+| `service-worker.js` | Saves the app for offline use; picks up updates automatically |
+| `icons/` | App icons |
 
-- Classic Beep
-- Drill Tone
-- Soft Chime
+## Updating
+Upload the files to the repository root, keeping the `icons` folder. People who already added it to their home screen get the new version the next time they open it with a connection.
 
-## Troubleshooting Sound
-
-- Tap **Test Sound** once before starting.
-- On iPhone, turn off Silent Mode and raise media volume.
-- On desktop, make sure the browser tab/site is not muted.
-- If the old app is still showing, open the app link with `?v=6` at the end or remove and re-add the Home Screen icon.
-
-## Standard Circuit
-
-1. Incline Push-Ups
-2. Bodyweight Squats
-3. Forearm Plank
-4. Reverse Lunges
-5. Dead Bugs
+Talk to your doctor before starting a new exercise routine. Stop any move that causes sharp pain.
