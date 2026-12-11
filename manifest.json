@@ -1,11 +1,17 @@
 {
   "name": "Morning PT",
   "short_name": "Morning PT",
-  "description": "A 15-minute no-jump morning calisthenics timer for men over 40.",
-  "start_url": "./?v=6",
+  "description": "Free 15-minute, no-jump morning calisthenics. No login, no subscription.",
+  "id": "./",
+  "start_url": "./?source=homescreen",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#0b1220",
-  "icons": []
+  "orientation": "portrait",
+  "background_color": "#0b0d0a",
+  "theme_color": "#0b0d0a",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
 }

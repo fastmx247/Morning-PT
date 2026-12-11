@@ -1,0 +1,89 @@
+"""Morning PT smoke test.
+
+Opens the app in a phone-sized headless browser and checks the things that
+have broken before. Run locally with:
+
+    pip install playwright && python -m playwright install chromium
+    python tests/smoke_test.py
+"""
+import asyncio
+import json
+import pathlib
+import sys
+from playwright.async_api import async_playwright
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+URL = (ROOT / "index.html").as_uri()
+failures = []
+
+
+def check(ok, msg):
+    print(("PASS  " if ok else "FAIL  ") + msg)
+    if not ok:
+        failures.append(msg)
+
+
+async def main():
+    async with async_playwright() as p:
+        browser = await p.chromium.launch()
+        ctx = await browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+        page = await ctx.new_page()
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        await page.clock.install()
+        await page.goto(URL)
+        await page.clock.run_for(500)
+
+        # Basic render
+        check(await page.is_visible("#hero-start") or await page.is_visible("#hero-title"), "Today screen renders")
+        check(await page.locator("#wk-list [data-w]").count() == 3, "Three workouts listed")
+
+        # Full workout lasts exactly 5s get-ready + 15:00
+        await page.evaluate("startWorkout('standard')")
+        await page.clock.run_for(5000 + 899_000)
+        check(await page.evaluate("!!S"), "Still running 1 second before 15:00")
+        await page.clock.run_for(1500)
+        check(not await page.evaluate("!!S"), "Finished right at 15:00")
+        check(await page.evaluate("hist.length") == 1, "Finished workout saved to history")
+        check(await page.is_visible("#done"), "Mission complete screen shows")
+
+        # Skip after finishing must not add history or throw
+        await page.evaluate("document.getElementById('runSkip').click()")
+        check(await page.evaluate("hist.length") == 1, "Skip after finish is harmless")
+        await page.click("#doneOk")
+
+        # Completed days must not cover the screen (regression)
+        await page.click(".tab[data-v=progress]")
+        cell = page.locator(".cal .c.done").first
+        pos = await cell.evaluate("e => getComputedStyle(e).position")
+        check(pos != "fixed", "Completed calendar day stays inside the calendar")
+
+        # Skipping through a whole workout ends it cleanly
+        await page.evaluate("startWorkout('easy')")
+        for _ in range(40):
+            if not await page.evaluate("!!S"):
+                break
+            await page.evaluate("document.getElementById('runSkip').click()")
+        check(not await page.evaluate("!!S"), "Skipping through every interval ends the workout")
+
+        # Bad saved data must not crash the app
+        await page.evaluate("localStorage.setItem('mpt.history','not json')")
+        await page.reload()
+        await page.clock.run_for(500)
+        check(await page.evaluate("Array.isArray(hist) && hist.length === 0"), "Corrupt saved history is ignored")
+
+        # Manifest and icons
+        manifest = json.loads((ROOT / "manifest.json").read_text())
+        for icon in manifest["icons"]:
+            check((ROOT / icon["src"]).exists(), f"Icon file exists: {icon['src']}")
+        sw = (ROOT / "service-worker.js").read_text()
+        for path in ['"./index.html"', '"./icons/icon-192.png"']:
+            check(path in sw, f"Service worker saves {path} for offline use")
+
+        check(not errors, "No JavaScript errors" + (": " + "; ".join(errors) if errors else ""))
+        await browser.close()
+
+
+asyncio.run(main())
+print(f"\n{len(failures)} failure(s)")
+sys.exit(1 if failures else 0)
