@@ -46,12 +46,13 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .hero{position:relative;overflow:hidden;border-radius:24px;padding:22px 20px 20px;
   background:radial-gradient(120% 90% at 100% 0%,#2f3d1a 0%,rgba(47,61,26,0) 60%),linear-gradient(160deg,#1d2416,#11150e);
   border:1px solid #34411f}
-.hero::after{content:"";position:absolute;right:-30px;top:-10px;width:220px;height:220px;opacity:.07;
+.hero::after{content:"";position:absolute;pointer-events:none;z-index:0;right:-30px;top:-10px;width:220px;height:220px;opacity:.07;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M10 30 L50 55 L90 30 L90 45 L50 70 L10 45Z M10 55 L50 80 L90 55 L90 70 L50 95 L10 70Z' fill='%239ccf3e'/%3E%3C/svg%3E") no-repeat center/contain}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(156,207,62,.14);color:var(--acc);border:1px solid rgba(156,207,62,.3)}
 .pill.amber{background:rgba(224,169,69,.13);color:var(--rest);border-color:rgba(224,169,69,.3)}
 .pill.gray{background:var(--s3);color:var(--muted);border-color:var(--line)}
 .hero .h1{font-size:38px;margin:14px 0 8px}
+.hero>*{position:relative;z-index:1}
 .meta{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:13px;font-weight:500}
 .meta span{display:inline-flex;align-items:center;gap:5px}
 .meta svg{width:15px;height:15px;opacity:.8}
@@ -355,7 +356,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
 <script>
 "use strict";
-const APP_VERSION = "7.0";
+const APP_VERSION = "7.1";
 
 /* ---------- storage (guarded) ---------- */
 const store = {

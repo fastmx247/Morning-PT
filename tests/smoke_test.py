@@ -34,6 +34,21 @@ async def main():
         await page.goto(URL)
         await page.clock.run_for(500)
 
+        # Rest/walk day: every "train anyway" link must be tappable (regression)
+        rest = await ctx.new_page()
+        await rest.clock.install(time="2026-12-12T07:00:00")  # a Saturday
+        await rest.goto(URL)
+        await rest.clock.run_for(300)
+        for pick, title in [("core", "Core & Mobility"), ("easy", "Easy Morning")]:
+            await rest.evaluate("todayChoice=null; render()")
+            try:
+                await rest.click(f'#hero-sub [data-pick={pick}]', timeout=2000)
+                got = await rest.text_content("#hero-title")
+            except Exception as e:
+                got = f"not tappable ({type(e).__name__})"
+            check(got == title, f"Rest day '{title}' link opens that workout (got: {got})")
+        await rest.close()
+
         # Basic render
         check(await page.is_visible("#hero-start") or await page.is_visible("#hero-title"), "Today screen renders")
         check(await page.locator("#wk-list [data-w]").count() == 3, "Three workouts listed")
