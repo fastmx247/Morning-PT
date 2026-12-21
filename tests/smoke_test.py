@@ -108,6 +108,29 @@ async def main():
         check(await page.evaluate("waterToday()") == 2, "Water count survives reload")
         check(await page.input_value("#bw") == "178", "Body weight is remembered")
 
+        # What's new card: hidden for brand-new users, shown once for returning users
+        fresh = await ctx.new_page()
+        await fresh.goto(URL)
+        await fresh.evaluate("localStorage.clear()")
+        await fresh.reload()
+        await fresh.wait_for_timeout(1200)
+        check(not await fresh.is_visible("#newsOk"), "What's new stays hidden for a brand-new user")
+        await fresh.evaluate("localStorage.removeItem('mpt.seenVersion'); localStorage.setItem('mpt.history', JSON.stringify([{d:'2026-12-01',w:'standard',m:15}]))")
+        await fresh.reload()
+        await fresh.wait_for_timeout(1200)
+        check(await fresh.is_visible("#newsOk"), "What's new shows for a returning user after an update")
+        await fresh.click("#newsOk")
+        await fresh.reload()
+        await fresh.wait_for_timeout(1200)
+        check(not await fresh.is_visible("#newsOk"), "What's new shows only once")
+        latest = await fresh.evaluate("WHATS_NEW[0].v")
+        check(latest == await fresh.evaluate("APP_VERSION"), "What's new entry matches APP_VERSION")
+        await fresh.close()
+
+        # Share message mentions the current features
+        src = (ROOT / "index.html").read_text()
+        check("daily nutrition targets and a water tracker" in src, "Share message mentions nutrition and water")
+
         # Manifest and icons
         manifest = json.loads((ROOT / "manifest.json").read_text())
         for icon in manifest["icons"]:
