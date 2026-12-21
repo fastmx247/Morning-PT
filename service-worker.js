@@ -1,7 +1,7 @@
-// Morning PT service worker — v7.1
+// Morning PT service worker — v8.0
 // Saves the app on the phone so it opens without a connection,
 // and checks the network first so updates show up right away.
-const VERSION = "7.1";
+const VERSION = "8.0";
 const CACHE = "morning-pt-" + VERSION;
 const SHELL = [
   "./",
