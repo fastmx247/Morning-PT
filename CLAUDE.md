@@ -5,6 +5,7 @@ Free 15-minute, no-jump morning workout web app for men over 40. Hosted on GitHu
 ## Rules
 - Keep it free and simple: no login, no accounts, no subscription, no ads, no analytics or tracking.
 - Progress is stored only in the browser's localStorage. Never send user data anywhere.
+- Fuel tab: macro formulas come from the owner's video (calories = weight × 9 to lose fat, protein × 0.8, fat × 0.3, fiber 14 g per 1,000 cal, carbs = (cal − weight × 6) ÷ 4). Keep them unless the owner asks. Body weight and water are saved only on the phone. Nutrition content is general guidance, not medical advice.
 - No jumping exercises. No equipment beyond a sturdy counter or chair.
 - No voice/speech cues. The owner removed them on purpose; sound cues are beeps only.
 - Plain HTML/CSS/JS in `index.html`. No framework, no build step, no package manager for the site itself.

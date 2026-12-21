@@ -34,6 +34,21 @@ async def main():
         await page.goto(URL)
         await page.clock.run_for(500)
 
+        # Rest/walk day: every "train anyway" link must be tappable (regression)
+        rest = await ctx.new_page()
+        await rest.clock.install(time="2026-12-12T07:00:00")  # a Saturday
+        await rest.goto(URL)
+        await rest.clock.run_for(300)
+        for pick, title in [("core", "Core & Mobility"), ("easy", "Easy Morning")]:
+            await rest.evaluate("todayChoice=null; render()")
+            try:
+                await rest.click(f'#hero-sub [data-pick={pick}]', timeout=2000)
+                got = await rest.text_content("#hero-title")
+            except Exception as e:
+                got = f"not tappable ({type(e).__name__})"
+            check(got == title, f"Rest day '{title}' link opens that workout (got: {got})")
+        await rest.close()
+
         # Basic render
         check(await page.is_visible("#hero-start") or await page.is_visible("#hero-title"), "Today screen renders")
         check(await page.locator("#wk-list [data-w]").count() == 3, "Three workouts listed")
@@ -71,6 +86,27 @@ async def main():
         await page.reload()
         await page.clock.run_for(500)
         check(await page.evaluate("Array.isArray(hist) && hist.length === 0"), "Corrupt saved history is ignored")
+
+        # Fuel tab: macro formulas match the video (178 lbs -> 1,602 / 142 / 53 / 22 / 134)
+        await page.click(".tab[data-v=fuel]")
+        await page.fill("#bw", "178")
+        await page.click("#goal [data-v=lose]")
+        vals = await page.eval_on_selector_all("#macros .v", "els => els.map(e => e.firstChild.textContent)")
+        check(vals == ["1,602", "142", "53", "22", "134"], f"Macro targets at 178 lbs (got {vals})")
+        await page.fill("#bw", "150")
+        check("low target" in (await page.text_content("#macro-note")), "Low-calorie warning shows under 1,500 cal")
+        await page.fill("#bw", "178")
+
+        # Water tracker: add, remove, survives reload
+        await page.evaluate("water = {}; saveWater(); renderWater()")
+        for _ in range(3):
+            await page.click("#v-fuel .addbtn")
+        await page.click("#v-fuel [data-water='-1']")
+        check(await page.evaluate("waterToday()") == 2, "Water +3 then -1 = 2 cups")
+        await page.reload()
+        await page.clock.run_for(500)
+        check(await page.evaluate("waterToday()") == 2, "Water count survives reload")
+        check(await page.input_value("#bw") == "178", "Body weight is remembered")
 
         # Manifest and icons
         manifest = json.loads((ROOT / "manifest.json").read_text())

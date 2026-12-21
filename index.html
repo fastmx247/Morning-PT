@@ -46,12 +46,13 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .hero{position:relative;overflow:hidden;border-radius:24px;padding:22px 20px 20px;
   background:radial-gradient(120% 90% at 100% 0%,#2f3d1a 0%,rgba(47,61,26,0) 60%),linear-gradient(160deg,#1d2416,#11150e);
   border:1px solid #34411f}
-.hero::after{content:"";position:absolute;right:-30px;top:-10px;width:220px;height:220px;opacity:.07;
+.hero::after{content:"";position:absolute;pointer-events:none;z-index:0;right:-30px;top:-10px;width:220px;height:220px;opacity:.07;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M10 30 L50 55 L90 30 L90 45 L50 70 L10 45Z M10 55 L50 80 L90 55 L90 70 L50 95 L10 70Z' fill='%239ccf3e'/%3E%3C/svg%3E") no-repeat center/contain}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(156,207,62,.14);color:var(--acc);border:1px solid rgba(156,207,62,.3)}
 .pill.amber{background:rgba(224,169,69,.13);color:var(--rest);border-color:rgba(224,169,69,.3)}
 .pill.gray{background:var(--s3);color:var(--muted);border-color:var(--line)}
 .hero .h1{font-size:38px;margin:14px 0 8px}
+.hero>*{position:relative;z-index:1}
 .meta{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:13px;font-weight:500}
 .meta span{display:inline-flex;align-items:center;gap:5px}
 .meta svg{width:15px;height:15px;opacity:.8}
@@ -217,6 +218,55 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
 .toast{position:fixed;left:50%;bottom:calc(var(--safeB) + 100px);transform:translate(-50%,20px);background:#e9eee0;color:#111;padding:10px 16px;border-radius:12px;font-size:13.5px;font-weight:600;opacity:0;transition:.25s;z-index:90;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* fuel + water */
+.water{display:flex;gap:14px;align-items:center}
+.water .big{font-family:var(--display);font-size:34px;font-weight:600;line-height:1}
+.water .big small{font-size:17px;color:var(--muted)}
+.cups{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.cup{width:30px;height:38px;padding:0}
+.cup svg{width:100%;height:100%}
+.addbtn{margin-left:auto;width:52px;height:52px;border-radius:16px;background:#4fa3d9;color:#06121b;display:grid;place-items:center;flex:0 0 auto;box-shadow:0 8px 24px -8px rgba(79,163,217,.6)}
+.addbtn svg{width:24px;height:24px}
+.minibtn{width:34px;height:34px;border-radius:10px;background:var(--s3);border:1px solid var(--line);display:grid;place-items:center;font-size:18px;font-weight:700}
+.wbar{height:8px;border-radius:9px;background:var(--s3);overflow:hidden;margin-top:8px}
+.wbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#2f7fb3,#4fa3d9);transition:width .4s}
+.goalrow{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:13px;color:var(--muted)}
+.goalrow .ctl{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:600}
+.wt{display:flex;align-items:center;gap:10px;background:var(--s2);border:2px solid var(--line);border-radius:16px;padding:6px 16px;transition:border-color .2s}
+.wt:focus-within{border-color:var(--acc)}
+.wt input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font-family:var(--display);font-size:38px;font-weight:600;padding:4px 0}
+.wt span{color:var(--muted);font-weight:600}
+.mac{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.mac:last-child{border:0}
+.mac .sw4{width:5px;align-self:stretch;border-radius:4px}
+.mac .l{flex:1}
+.mac .l b{display:block;font-size:15px}
+.mac .l small{color:var(--muted);font-size:12px}
+.mac .v{font-family:var(--display);font-size:28px;font-weight:600}
+.mac .v small{font-size:14px;color:var(--muted);margin-left:3px;font-family:var(--body);font-weight:500}
+.note{font-size:12.5px;line-height:1.5;color:var(--muted);margin-top:10px}
+.note.warn{color:var(--rest)}
+.permeal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.permeal div{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:11px 8px;text-align:center}
+.permeal b{font-family:var(--display);font-size:22px;font-weight:600;display:block}
+.permeal span{font-size:11px;color:var(--muted)}
+.plate{display:flex;gap:16px;align-items:center}
+.plate svg{width:128px;height:128px;flex:0 0 auto}
+.plate ul{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.45;display:grid;gap:8px}
+.plate li b{display:block}
+.plate li span{color:var(--muted)}
+.dotc{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.groups{display:grid;gap:10px}
+.grp h4{margin:0 0 7px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12.5px;padding:6px 10px;border-radius:99px;background:var(--s2);border:1px solid var(--line);color:#cfd6c5}
+.meal{padding:14px 0;border-bottom:1px solid var(--line)}
+.meal:last-child{border:0}
+.meal b{font-size:15px}
+.meal p{margin:4px 0 8px;font-size:12.5px;color:var(--muted);line-height:1.45}
+.mtags{display:flex;flex-wrap:wrap;gap:6px}
+.mtags span{font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:8px;background:var(--s2)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -251,6 +301,15 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
     <div class="stats" id="stats"></div>
 
+    <div class="sec"><h2>Water</h2><small id="water-mini-goal"></small></div>
+    <div class="card water">
+      <div style="flex:1;min-width:0">
+        <div class="big" id="water-mini">0<small> / 8 cups</small></div>
+        <div class="wbar"><i id="water-mini-bar" style="width:0"></i></div>
+      </div>
+      <button class="addbtn" data-water="1" aria-label="Add a cup of water"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+    </div>
+
     <div class="sec"><h2>This week</h2><small id="week-count"></small></div>
     <div class="card"><div class="week" id="week"></div></div>
 
@@ -268,6 +327,75 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
     <div class="sec"><h2>Weekly plan</h2><small>Suggested</small></div>
     <div class="card sched" id="sched"></div>
     <p class="foot">Every workout is 3 rounds of 5 moves. No equipment beyond a sturdy counter or chair.<br>Ease off any move that causes pain.</p>
+  </section>
+
+  <!-- FUEL -->
+  <section class="view" id="v-fuel">
+    <div class="top"><div><div class="eyebrow">Saved on this phone only</div><h1 class="h1">Fuel</h1></div></div>
+
+    <div class="card">
+      <div class="water">
+        <div style="flex:1;min-width:0">
+          <div class="eyebrow" style="color:#4fa3d9">Water today</div>
+          <div class="big" id="water-big" style="margin-top:6px">0</div>
+        </div>
+        <button class="minibtn" data-water="-1" aria-label="Remove a cup">−</button>
+        <button class="addbtn" data-water="1" aria-label="Add a cup of water"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+      <div class="cups" id="cups"></div>
+      <div class="goalrow"><span>Daily goal (8 oz cups)</span>
+        <span class="ctl"><button class="minibtn" id="wgDown" aria-label="Lower goal">−</button><span id="wgVal">8</span><button class="minibtn" id="wgUp" aria-label="Raise goal">+</button></span></div>
+    </div>
+
+    <div class="sec"><h2>Daily targets</h2></div>
+    <div class="card">
+      <div class="eyebrow" style="margin-bottom:8px">Body weight</div>
+      <label class="wt"><input id="bw" type="number" inputmode="decimal" min="80" max="500" placeholder="Enter weight"><span>lbs</span></label>
+      <div class="seg" id="goal" style="margin-top:12px">
+        <button data-v="lose">Lose fat</button><button data-v="maintain">Maintain</button>
+      </div>
+      <div id="macros" style="margin-top:6px"></div>
+      <div class="note" id="macro-note"></div>
+    </div>
+
+    <div id="permeal-wrap">
+      <div class="sec"><h2>Per meal</h2><small>Split across 3 meals</small></div>
+      <div class="permeal" id="permeal"></div>
+    </div>
+
+    <div class="sec"><h2>Build your plate</h2></div>
+    <div class="card">
+      <div class="plate">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="48" fill="#232a1e"/>
+          <path d="M50 50 L50 6 A44 44 0 0 0 50 94 Z" fill="#3f8f4f"/>
+          <path d="M50 50 L50 6 A44 44 0 0 1 94 50 Z" fill="#d2574a"/>
+          <path d="M50 50 L94 50 A44 44 0 0 1 50 94 Z" fill="#4f8fd9"/>
+          <circle cx="50" cy="50" r="44" fill="none" stroke="#0b0d0a" stroke-width="2"/>
+          <path d="M50 6V94M50 50H94" stroke="#0b0d0a" stroke-width="2"/>
+          <circle cx="86" cy="86" r="9" fill="#e0b13a" stroke="#0b0d0a" stroke-width="2"/>
+        </svg>
+        <ul>
+          <li><b><i class="dotc" style="background:#3f8f4f"></i>Half: vegetables</b><span>Fiber and fullness</span></li>
+          <li><b><i class="dotc" style="background:#d2574a"></i>Quarter: protein</b><span>About a palm, or two</span></li>
+          <li><b><i class="dotc" style="background:#4f8fd9"></i>Quarter: carbs</b><span>About a cupped hand</span></li>
+          <li><b><i class="dotc" style="background:#e0b13a"></i>A little fat</b><span>About a thumb</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card groups" style="margin-top:10px">
+      <div class="grp"><h4 style="color:#e07a6d">Protein</h4><div class="chips"><span>Chicken breast</span><span>Eggs</span><span>Greek yogurt</span><span>Lean beef</span><span>Ground turkey</span><span>Tuna &amp; salmon</span><span>Cottage cheese</span><span>Shrimp</span></div></div>
+      <div class="grp"><h4 style="color:#79acea">Carbs</h4><div class="chips"><span>Oats</span><span>Rice</span><span>Potatoes</span><span>Sweet potatoes</span><span>Fruit</span><span>Beans</span><span>Whole-grain bread</span></div></div>
+      <div class="grp"><h4 style="color:#e0b13a">Fats</h4><div class="chips"><span>Olive oil</span><span>Nuts</span><span>Avocado</span><span>Peanut butter</span><span>Cheese</span><span>Salmon</span></div></div>
+      <div class="grp"><h4 style="color:#6fbf7d">Fiber</h4><div class="chips"><span>Broccoli</span><span>Leafy greens</span><span>Berries</span><span>Beans &amp; lentils</span><span>Chia seeds</span><span>Apples</span></div></div>
+    </div>
+
+    <div class="sec"><h2>Meal ideas</h2><small>Approximate</small></div>
+    <div class="seg" id="mealType">
+      <button data-v="breakfast">Breakfast</button><button data-v="lunch">Lunch</button><button data-v="dinner">Dinner</button><button data-v="snack">Snacks</button>
+    </div>
+    <div class="card" id="meals" style="margin-top:10px;padding-top:2px;padding-bottom:2px"></div>
+    <p class="foot">Hit your protein first; the rest falls into place.<br>General guidance, not medical advice. Check with your doctor before big diet changes, especially with diabetes, kidney or heart conditions.</p>
   </section>
 
   <!-- PROGRESS -->
@@ -306,6 +434,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 <nav class="tabs" id="tabs">
   <button class="tab on" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Today</button>
   <button class="tab" data-v="workouts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg>Workouts</button>
+  <button class="tab" data-v="fuel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.2 1.2-3.5 3.6-3.5 7v3H17"/></svg>Fuel</button>
   <button class="tab" data-v="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8 5 8-5M4 13l8 5 8-5"/></svg>Progress</button>
 </nav>
 
@@ -355,7 +484,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
 <script>
 "use strict";
-const APP_VERSION = "7.0";
+const APP_VERSION = "8.0";
 
 /* ---------- storage (guarded) ---------- */
 const store = {
@@ -766,10 +895,123 @@ async function share(){
 $("shareBtn").onclick = share; $("shareTop").onclick = share; $("doneShare").onclick = share;
 $("resetBtn").onclick = ()=>{ if(confirm("Clear all workout history and rank on this phone?")){ hist=[]; saveHist(); render(); toast("Progress reset"); } };
 
-paintSeg(); render();
+
+/* ---------- water ---------- */
+function loadWater(){ try{ const o = JSON.parse(store.get("mpt.water","{}")); return (o && typeof o==="object" && !Array.isArray(o)) ? o : {}; }catch(e){ return {}; } }
+let water = loadWater();
+let waterGoal = Math.min(16, Math.max(4, parseInt(store.get("mpt.waterGoal","8"),10) || 8));
+function saveWater(){
+  const keys = Object.keys(water).sort(); // keep about two months
+  while(keys.length > 60) delete water[keys.shift()];
+  store.set("mpt.water", JSON.stringify(water));
+}
+function waterToday(){ return water[dkey(new Date())] || 0; }
+function addWater(n){
+  const k = dkey(new Date()), before = water[k] || 0;
+  water[k] = Math.max(0, Math.min(30, before + n)); saveWater();
+  if(n > 0 && before < waterGoal && water[k] >= waterGoal) toast("Water goal hit 💧");
+  renderWater();
+}
+const CUP = (full)=>`<svg viewBox="0 0 30 38"><path d="M4 4h22l-3 30H7z" fill="${full?"#4fa3d9":"none"}" stroke="${full?"#4fa3d9":"#3a4433"}" stroke-width="2.4" stroke-linejoin="round"/>${full?'<path d="M8 12h14" stroke="#9fd0f0" stroke-width="2" stroke-linecap="round" opacity=".6"/>':""}</svg>`;
+function renderWater(){
+  const n = waterToday(), pct = Math.min(100, n/waterGoal*100);
+  $("water-mini").innerHTML = `${n}<small> / ${waterGoal} cups</small>`;
+  $("water-mini-bar").style.width = pct+"%";
+  $("water-mini-goal").textContent = n >= waterGoal ? "Goal met 💧" : `${waterGoal-n} to go`;
+  $("water-big").innerHTML = `${n}<small> / ${waterGoal} cups · ${n*8} oz</small>`;
+  let cups = ""; const shown = Math.max(waterGoal, n);
+  for(let i=0;i<shown;i++) cups += `<button class="cup" data-cup="${i}" aria-label="Set water to ${i+1} cups">${CUP(i<n)}</button>`;
+  $("cups").innerHTML = cups;
+  $("wgVal").textContent = waterGoal;
+}
+document.addEventListener("click", e=>{
+  const w = e.target.closest("[data-water]"); if(w){ addWater(parseInt(w.dataset.water,10)); return; }
+  const c = e.target.closest("[data-cup]");
+  if(c){ const i = parseInt(c.dataset.cup,10), n = waterToday(); addWater((i+1 === n ? i : i+1) - n); }
+});
+$("wgDown").onclick = ()=>{ waterGoal = Math.max(4, waterGoal-1); store.set("mpt.waterGoal", String(waterGoal)); renderWater(); };
+$("wgUp").onclick = ()=>{ waterGoal = Math.min(16, waterGoal+1); store.set("mpt.waterGoal", String(waterGoal)); renderWater(); };
+
+/* ---------- macros ---------- */
+// Formulas from the owner's video: calories = weight x 9 (lose fat), protein = weight x 0.8,
+// fat = weight x 0.3, fiber = 14 g per 1,000 calories, carbs = (calories - weight x 6) / 4.
+// "Maintain" uses weight x 14 as a rough maintenance estimate with the same split.
+const GOALS = {lose:{k:9, label:"weight × 9"}, maintain:{k:14, label:"weight × 14"}};
+let goal = store.get("mpt.goal","lose"); if(!GOALS[goal]) goal = "lose";
+function macrosFor(w, g){
+  const cal = w * GOALS[g].k;
+  return {cal, protein:w*0.8, fat:w*0.3, fiber:cal/1000*14, carbs:(cal - w*6)/4};
+}
+const fmt = n => Math.round(n).toLocaleString();
+function renderMacros(){
+  document.querySelectorAll("#goal button").forEach(b=>b.classList.toggle("on", b.dataset.v===goal));
+  const w = parseFloat($("bw").value);
+  const ok = w >= 80 && w <= 500;
+  const note = $("macro-note");
+  if(!ok){
+    $("macros").innerHTML = ""; $("permeal-wrap").style.display = "none";
+    note.className = "note"; note.textContent = $("bw").value ? "Enter a weight between 80 and 500 lbs." : "Enter your weight to see your daily calories, protein, fat, fiber and carbs.";
+    return;
+  }
+  const m = macrosFor(w, goal);
+  const row = (c, name, how, val, unit) => `<div class="mac"><i class="sw4" style="background:${c}"></i><div class="l"><b>${name}</b><small>${how}</small></div><div class="v">${fmt(val)}<small>${unit}</small></div></div>`;
+  $("macros").innerHTML =
+    row("#eef2e6","Calories",GOALS[goal].label,m.cal,"cal") +
+    row("#d2574a","Protein","weight × 0.8",m.protein,"g") +
+    row("#e0b13a","Fat","weight × 0.3",m.fat,"g") +
+    row("#3f8f4f","Fiber","14 g per 1,000 cal",m.fiber,"g") +
+    row("#4f8fd9","Carbs","(calories − weight × 6) ÷ 4",m.carbs,"g");
+  $("permeal-wrap").style.display = "";
+  $("permeal").innerHTML = [["Protein",m.protein],["Carbs",m.carbs],["Fat",m.fat],["Fiber",m.fiber]].map(([n,v])=>`<div><b>${fmt(v/3)}g</b><span>${n}</span></div>`).join("");
+  if(m.cal < 1500){
+    note.className = "note warn";
+    note.textContent = `${fmt(m.cal)} calories is a low target for most men. Consider "Maintain" or a slower cut, and check with your doctor before eating this little.`;
+  }else{
+    note.className = "note";
+    note.textContent = goal==="lose" ? "Fat-loss target from the video's formulas. If you're very active or always hungry, eat a bit more; aim to lose about 1 lb a week." : "A rough maintenance estimate. If your weight drifts up or down over a few weeks, adjust.";
+  }
+}
+$("bw").value = store.get("mpt.weight","");
+$("bw").addEventListener("input", ()=>{ store.set("mpt.weight", $("bw").value); renderMacros(); });
+$("goal").addEventListener("click", e=>{ const b = e.target.closest("button"); if(!b) return; goal = b.dataset.v; store.set("mpt.goal", goal); renderMacros(); });
+
+/* ---------- meal ideas (approximate) ---------- */
+const MEALS = {
+  breakfast:[
+    {n:"Greek Yogurt Power Bowl", i:"1 cup plain nonfat Greek yogurt, ½ cup berries, 1 tbsp chia seeds, 1 tsp honey", cal:280,p:26,c:34,f:5,fb:7},
+    {n:"Eggs & Oats", i:"3 scrambled eggs, ½ cup oats (dry) cooked with cinnamon, 1 small banana", cal:450,p:24,c:51,f:18,fb:7},
+    {n:"Egg-White Veggie Scramble", i:"1 cup egg whites + 1 whole egg, spinach and peppers, 1 slice whole-grain toast", cal:295,p:36,c:19,f:6,fb:4}
+  ],
+  lunch:[
+    {n:"Chicken Rice Bowl", i:"5 oz grilled chicken breast, ¾ cup cooked rice, 1 cup broccoli, 1 tsp olive oil", cal:455,p:47,c:40,f:10,fb:3},
+    {n:"Tuna Wrap", i:"1 can tuna, whole-wheat tortilla, 1 tbsp light mayo, lettuce and tomato", cal:300,p:30,c:25,f:8,fb:4},
+    {n:"Turkey & Bean Chili", i:"4 oz 93% lean ground turkey, ½ cup kidney beans, crushed tomatoes and onion", cal:330,p:31,c:30,f:9,fb:9}
+  ],
+  dinner:[
+    {n:"Salmon, Potato & Green Beans", i:"5 oz salmon, 1 medium potato, 1 cup green beans", cal:485,p:37,c:45,f:18,fb:7},
+    {n:"Steak & Roasted Veggies", i:"5 oz sirloin, 1 cup roasted vegetables with 1 tsp oil, ½ cup sweet potato", cal:430,p:42,c:33,f:15,fb:7},
+    {n:"Shrimp Stir-Fry", i:"6 oz shrimp, 2 cups stir-fry vegetables, ¾ cup cooked rice, 2 tsp oil, low-sodium soy sauce", cal:475,p:43,c:48,f:11,fb:5}
+  ],
+  snack:[
+    {n:"Cottage Cheese & Apple", i:"1 cup low-fat cottage cheese, 1 apple", cal:275,p:25,c:33,f:4,fb:4},
+    {n:"Protein Shake", i:"1 scoop whey protein, 1 cup 1% milk", cal:220,p:32,c:15,f:4,fb:0},
+    {n:"Almonds & Jerky", i:"1 oz almonds, 1 oz beef jerky", cal:245,p:19,c:9,f:15,fb:4},
+    {n:"Eggs & Carrots", i:"2 hard-boiled eggs, 1 cup baby carrots", cal:190,p:13,c:12,f:10,fb:4}
+  ]
+};
+let mealType = "breakfast";
+function renderMeals(){
+  document.querySelectorAll("#mealType button").forEach(b=>b.classList.toggle("on", b.dataset.v===mealType));
+  $("meals").innerHTML = MEALS[mealType].map(m=>`<div class="meal"><b>${m.n}</b><p>${m.i}</p>
+    <div class="mtags"><span>${m.cal} cal</span><span style="color:#e07a6d">${m.p}g protein</span><span style="color:#79acea">${m.c}g carbs</span><span style="color:#e0b13a">${m.f}g fat</span><span style="color:#6fbf7d">${m.fb}g fiber</span></div></div>`).join("");
+}
+$("mealType").addEventListener("click", e=>{ const b = e.target.closest("button"); if(!b) return; mealType = b.dataset.v; renderMeals(); });
+function renderFuel(){ renderWater(); renderMacros(); renderMeals(); }
+
+paintSeg(); render(); renderFuel();
 // refresh at midnight / when reopened on a new day
 let lastDay = dkey(new Date());
-setInterval(()=>{ const k=dkey(new Date()); if(k!==lastDay){ lastDay=k; todayChoice=null; render(); } }, 60000);
+setInterval(()=>{ const k=dkey(new Date()); if(k!==lastDay){ lastDay=k; todayChoice=null; render(); renderWater(); } }, 60000);
 
 if("serviceWorker" in navigator){ window.addEventListener("load", ()=>navigator.serviceWorker.register("service-worker.js").catch(()=>{})); }
 </script>
