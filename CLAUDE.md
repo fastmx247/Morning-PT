@@ -9,7 +9,7 @@ Free 15-minute, no-jump morning workout web app for men over 40. Hosted on GitHu
 - No jumping exercises. No equipment beyond a sturdy counter or chair.
 - No voice/speech cues. The owner removed them on purpose; sound cues are beeps only.
 - Plain HTML/CSS/JS in `index.html`. No framework, no build step, no package manager for the site itself.
-- When app files change, bump `APP_VERSION` in `index.html` and `VERSION` in `service-worker.js` together.
+- When app files change, bump `APP_VERSION` in `index.html` and `VERSION` in `service-worker.js` together. For user-facing changes, add a short entry at the top of `WHATS_NEW` in `index.html` with the same version (the test checks they match).
 - Main targets: iPhone Safari (and home-screen app), Android Chrome.
 
 ## Testing
