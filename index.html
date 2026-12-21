@@ -890,7 +890,7 @@ document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState=
 /* ---------- share / reset ---------- */
 async function share(){
   const url = location.origin + location.pathname;
-  const data = {title:"Morning PT", text:"Free 15-minute morning workout. No jumping, no equipment, no subscription. Add it to your home screen:", url};
+  const data = {title:"Morning PT", text:"Morning PT: free 15-minute morning workouts, daily nutrition targets and a water tracker. No jumping, no equipment, no subscription, no sign-up. Add it to your home screen:", url};
   try{ if(navigator.share){ await navigator.share(data); return; } }catch(e){ if(e && e.name==="AbortError") return; }
   try{ await navigator.clipboard.writeText(url); toast("Link copied"); }catch(e){ prompt("Copy this link:", url); }
 }

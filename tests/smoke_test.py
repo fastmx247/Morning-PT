@@ -127,6 +127,10 @@ async def main():
         check(latest == await fresh.evaluate("APP_VERSION"), "What's new entry matches APP_VERSION")
         await fresh.close()
 
+        # Share message mentions the current features
+        src = (ROOT / "index.html").read_text()
+        check("daily nutrition targets and a water tracker" in src, "Share message mentions nutrition and water")
+
         # Manifest and icons
         manifest = json.loads((ROOT / "manifest.json").read_text())
         for icon in manifest["icons"]:
